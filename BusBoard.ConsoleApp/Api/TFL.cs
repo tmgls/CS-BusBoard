@@ -12,12 +12,13 @@ namespace BusBoard.ConsoleApp.Api
             this._tflkey = apiKey;
             _client = new HttpClient();
             _client.BaseAddress = new Uri("https://api.tfl.gov.uk/");
-            _client.DefaultRequestHeaders.Add("app_key", apiKey);
+            // _client.DefaultRequestHeaders.Add("app_key", apiKey);
         }
 
         public async Task<List<Bus>> GetArrivals(string stopCode)
         {
-            using var response = await _client.GetAsync($"StopPoint/{stopCode}/Arrivals");
+            Console.WriteLine($"StopPoint/{stopCode}/Arrivals/?app_key={_tflkey}");
+            using var response = await _client.GetAsync($"StopPoint/{stopCode}/Arrivals/?app_key={_tflkey}");
             if (response.IsSuccessStatusCode)
             {
                 return await response.Content.ReadFromJsonAsync<List<Bus>>();
