@@ -15,7 +15,7 @@ namespace BusBoard.ConsoleApp.Api
         [JsonPropertyName("expectedArrival")]
         public DateTime ExpectedArrival { get; set; }
         [JsonPropertyName("timeToStation")]
-        public int TimeToStatation { get; set; }
+        public int TimeToStation { get; set; }
         [JsonPropertyName("vehicleId")]
         public string Registration { get; set; }
 
