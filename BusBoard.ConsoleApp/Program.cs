@@ -15,19 +15,19 @@ namespace BusBoard.ConsoleApp
             .Build();
 
             string? tflKey = config["Tflkey"];
-            Console.WriteLine("Enter a stop code");
 
             if (!String.IsNullOrEmpty(tflKey))
             {
                 TFL tfl = new TFL(config["Tflkey"]);
-                String stopCode = Console.ReadLine().Trim().ToUpper();
-                var res = await tfl.GetArrivals(stopCode);
-                Console.WriteLine(res);
+                TFLService tFLService = new TFLService(tfl);
+                ConsoleApp app = new ConsoleApp(tFLService);
+                await app.Run();
             }
             else
             {
                 Console.WriteLine("Missing api, attempt to contact an admin");
             }
+
         }
     }
 }
